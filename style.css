@@ -196,3 +196,27 @@ body {
         border: none;
         border-radius: 5px;
         }}
+
+/* Phones: stack the timer and the music player instead of overlapping them. */
+@media (max-width: 640px) {
+    body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 10px 10px 140px; /* room for the fixed footer */
+        box-sizing: border-box;
+    }
+
+    .draggable-video {
+        position: static;
+        margin-top: 20px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .draggable-video iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
