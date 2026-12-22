@@ -203,7 +203,7 @@ body {
         flex-direction: column;
         height: auto;
         min-height: 100vh;
-        padding: 10px 10px 140px; /* room for the fixed footer */
+        padding: 10px;
         box-sizing: border-box;
     }
 
