@@ -19,12 +19,18 @@ let timer;
             resetButton.addEventListener('click', resetTimer);
 
             function startTimer() {
-                if (isPaused) return;
+                if (isPaused || timer) return; // already running: a second interval would double the speed
                 timer = setInterval(updateTimer, 1000);
             }
 
-            function pauseTimer() {
+            function stopInterval() {
                 clearInterval(timer);
+                timer = null;
+            }
+
+            function pauseTimer() {
+                if (!timer) return;
+                stopInterval();
                 isPaused = true;
             }
 
@@ -35,7 +41,7 @@ let timer;
             }
 
             function resetTimer() {
-                clearInterval(timer);
+                stopInterval();
                 minutes = 25;
                 seconds = 0;
                 isPaused = false;
@@ -45,7 +51,7 @@ let timer;
             function updateTimer() {
                 if (seconds === 0) {
                     if (minutes === 0) {
-                        clearInterval(timer);
+                        stopInterval();
                         bellSound.play();
                         pomodorosCompleted++;
                         pomodorosCompletedDisplay.textContent = pomodorosCompleted;
